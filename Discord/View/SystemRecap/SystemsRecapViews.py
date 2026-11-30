@@ -178,7 +178,7 @@ class SystemsRecapViews:
     def get_retreat_warning_system_recap_embeds(self) -> list[discord.Embed]:
         system_names_in_retreat_warning: list[str] = []
         for system_name in self.system_recap_dict:
-            if self.system_recap_dict[system_name].expansion_warning:
+            if self.system_recap_dict[system_name].retreat_warning:
                 system_names_in_retreat_warning.append(system_name)
         system_names_in_retreat_warning = self.sort_list_by_influence(system_names_in_retreat_warning)
 
