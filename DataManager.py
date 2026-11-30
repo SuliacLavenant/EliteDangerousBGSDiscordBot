@@ -110,6 +110,9 @@ class DataManager:
                 system_minor_faction_details_to_store: SystemMinorFactionDetail = SystemMinorFactionDetails(system_id=system_stored.id, minor_faction_id=minor_faction_stored.id)
                 await DatabaseGateway.system_minor_faction_details.add(system_minor_faction_details_to_store)
             await DatabaseGateway.system_minor_faction_details.set_influence(system_stored.id, minor_faction_stored.id, system_minor_faction_details.influence)
+            await DatabaseGateway.system_minor_faction_details.set_active_states(system_stored.id, minor_faction_stored.id, system_minor_faction_details.active_states)
+            await DatabaseGateway.system_minor_faction_details.set_pending_states(system_stored.id, minor_faction_stored.id, system_minor_faction_details.pending_states)
+            await DatabaseGateway.system_minor_faction_details.set_recovering_states(system_stored.id, minor_faction_stored.id, system_minor_faction_details.recovering_states)
 
         #remove minor faction not present anymore
         system_stored = await DatabaseGateway.system.get_by_name(system.name, True)
