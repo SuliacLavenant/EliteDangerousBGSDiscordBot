@@ -82,6 +82,21 @@ class SystemMinorFactionDetailsDatabaseGateway:
 
 ############################################
 
+    async def set_active_states(self, system_id: int, minor_faction_id: int, active_states: list[str] | None) -> bool:
+        async with self.Session() as session:
+            system_minor_faction_details = await session.get(
+                SystemMinorFactionDetails,
+                (system_id, minor_faction_id)
+            )
+            if system_minor_faction_details is None:
+                return False
+
+            system_minor_faction_details.active_states = active_states
+
+            await session.commit()
+            return True
+
+
     async def set_influence(self, system_id: int, minor_faction_id: int, influence: float) -> bool:
         async with self.Session() as session:
             system_minor_faction_details = await session.get(
@@ -92,6 +107,36 @@ class SystemMinorFactionDetailsDatabaseGateway:
                 return False
 
             system_minor_faction_details.influence = influence
+
+            await session.commit()
+            return True
+
+
+    async def set_pending_states(self, system_id: int, minor_faction_id: int, pending_states: list[str] | None) -> bool:
+        async with self.Session() as session:
+            system_minor_faction_details = await session.get(
+                SystemMinorFactionDetails,
+                (system_id, minor_faction_id)
+            )
+            if system_minor_faction_details is None:
+                return False
+
+            system_minor_faction_details.pending_states = pending_states
+
+            await session.commit()
+            return True
+
+
+    async def set_recovering_states(self, system_id: int, minor_faction_id: int, recovering_states: list[str] | None) -> bool:
+        async with self.Session() as session:
+            system_minor_faction_details = await session.get(
+                SystemMinorFactionDetails,
+                (system_id, minor_faction_id)
+            )
+            if system_minor_faction_details is None:
+                return False
+
+            system_minor_faction_details.recovering_states = recovering_states
 
             await session.commit()
             return True
