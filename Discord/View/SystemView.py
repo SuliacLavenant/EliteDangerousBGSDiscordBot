@@ -302,9 +302,25 @@ class SystemView(discord.ui.View):
         ranking = self.system.get_minor_factions_ranking()
         current = 1
         while current<=len(ranking):
-            minor_faction = self.system.system_minor_faction_details_dict[ranking[current]].minor_faction
-            minorFactionDescription = f"{BotConfig.indent2} Allegiance: **{minor_faction.get_allegiance_str()}**\n"
-            minorFactionDescription += f"{BotConfig.indent2} Government: **{minor_faction.get_government_str()}**\n"
+            minor_faction_details = self.system.system_minor_faction_details_dict[ranking[current]]
+            minor_faction = minor_faction_details.minor_faction
+            minor_faction_description = f"{BotConfig.indent2} Allegiance: **{minor_faction.get_allegiance_str()}**\n"
+            minor_faction_description += f"{BotConfig.indent2} Government: **{minor_faction.get_government_str()}**\n"
+
+            if minor_faction_details.active_states != None and len(minor_faction_details.active_states) > 0:
+                active_states_str: str = ""
+                for active_state in minor_faction_details.active_states:
+                    if len(active_states_str)>0:
+                        active_states_str += ", "
+                    active_states_str += self.get_state_and_emote(active_state)
+                minor_faction_description += f"{BotConfig.indent2} Active State: **{active_states_str}**\n"
+            if minor_faction_details.pending_states != None and len(minor_faction_details.pending_states) > 0:
+                pending_states_str: str = ""
+                for pending_state in minor_faction_details.pending_states:
+                    if len(pending_states_str)>0:
+                        pending_states_str += ", "
+                    pending_states_str += self.get_state_and_emote(pending_state)
+                minor_faction_description += f"{BotConfig.indent2} Pending State: **{pending_states_str}**\n"
 
             emote = ""
             if current == 1:
@@ -316,7 +332,7 @@ class SystemView(discord.ui.View):
             # if minor_faction.name.lower() == self.guild_settings.minor_faction_name: #TODO
             #     title += f" {BotConfig.emotes.pin}"
 
-            embed.add_field(name=title, value=minorFactionDescription, inline=False)
+            embed.add_field(name=title, value=minor_faction_description, inline=False)
 
             current+=1
 
@@ -389,3 +405,13 @@ class SystemView(discord.ui.View):
                 return BotConfig.emotes.mission.state.complete
             case _:
                 return "None"
+    
+
+    def get_state_and_emote(self, state_str: str):
+        match state_str:
+            case "election":
+                return f"{BotConfig.emotes.minorFaction.state.election}Election"
+            case "expansion":
+                return f"{BotConfig.emotes.minorFaction.state.expansion}Expansion"
+            case _:
+                return f"MISSING STATE"
